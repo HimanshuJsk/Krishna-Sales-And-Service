@@ -145,6 +145,206 @@
             color: #002560;
         }
 
+
+        /* =========================
+   CHATBOT DESIGN
+========================= */
+
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 120px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            background: #004a99;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        #chatbot-toggle:hover {
+            background: #002f66;
+            transform: scale(1.1);
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 350px;
+            height: 480px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+            z-index: 9998;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        /* Header */
+
+        .chatbot-header {
+            background: #004a99;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h5 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .chatbot-header small {
+            font-size: 11px;
+        }
+
+        .online-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #00ff66;
+            border-radius: 50%;
+        }
+
+        #chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Messages */
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f5f7fa;
+        }
+
+        .bot-message,
+        .user-message {
+            padding: 11px 13px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 85%;
+            white-space: pre-line;
+        }
+
+        .bot-message {
+            background: white;
+            color: #333;
+            border: 1px solid #ddd;
+            border-top-left-radius: 0;
+        }
+
+        .user-message {
+            background: #004a99;
+            color: white;
+            margin-left: auto;
+            border-top-right-radius: 0;
+        }
+
+        /* Quick Questions */
+
+        .quick-questions {
+            padding: 10px;
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            border-top: 1px solid #eee;
+        }
+
+        .quick-questions button {
+            background: #fff8b5;
+            border: 1px solid #004a99;
+            color: #004a99;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .quick-questions button:hover {
+            background: #004a99;
+            color: white;
+        }
+
+        /* Input */
+
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            gap: 8px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 10px 12px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .chatbot-input input:focus {
+            border-color: #004a99;
+        }
+
+        .chatbot-input button {
+            background: #004a99;
+            color: white;
+            border: none;
+            width: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* WhatsApp Link */
+
+        .chatbot-messages a {
+            color: #004a99;
+            font-weight: 600;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 480px) {
+
+            .chatbot-container {
+                width: calc(100% - 30px);
+                right: 15px;
+                bottom: 90px;
+                height: 450px;
+            }
+
+            #chatbot-toggle {
+                right: 15px;
+                bottom: 110px;
+                width: 55px;
+                height: 55px;
+            }
+        }
+
         footer p {
             text-align: center;
             background-color: #fff8b5;
@@ -359,6 +559,56 @@
         </div>
     </section>
 
+
+    <!-- Chatbot Floating Button -->
+    <button id="chatbot-toggle" aria-label="Open Chatbot">
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-container" id="chatbot">
+
+        <!-- Header -->
+        <div class="chatbot-header">
+            <div>
+                <h5><i class="fa-solid fa-robot"></i> Krishna Sales And Service Assistant</h5>
+                <small><span class="online-dot"></span> Online | How can we help?</small>
+            </div>
+
+            <button id="chatbot-close" aria-label="Close Chatbot">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="bot-message">
+                Hello! 👋 Welcome to Krishna Sales & Service.
+                <br>
+                How can I help you today?
+            </div>
+        </div>
+
+        <!-- Quick Questions -->
+        <div class="quick-questions">
+            <button onclick="sendMessage('RO Water Purifier')">RO Water Purifier</button>
+            <button onclick="sendMessage('Gas Geyser')">Gas Geyser</button>
+            <button onclick="sendMessage('Gharghanti')">Gharghanti</button>
+            <button onclick="sendMessage('Service')">Service</button>
+            <button onclick="sendMessage('Contact')">Contact Us</button>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chatbot-input">
+            <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+
+            <button id="send-btn" aria-label="Send message">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+
+    </div>
+
     <!-- Back to Top Button -->
     <button id="backToTop" title="Go to top">
         <i class="fa-solid fa-arrow-up"></i>
@@ -402,7 +652,7 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.5 });
+        }, {threshold: 0.5});
         observer.observe(document.querySelector('.stats-section'));
 
         // Video slow motion
@@ -426,6 +676,194 @@
                 behavior: "smooth"
             });
         });
+
+
+        // =========================
+        // CHATBOT FUNCTIONALITY
+        // =========================
+
+        const chatbot = document.getElementById("chatbot");
+        const chatbotToggle = document.getElementById("chatbot-toggle");
+        const chatbotClose = document.getElementById("chatbot-close");
+
+        const messages = document.getElementById("chatbot-messages");
+        const userInput = document.getElementById("user-input");
+        const sendBtn = document.getElementById("send-btn");
+
+        // Open Chatbot
+        chatbotToggle.addEventListener("click", () => {
+            chatbot.classList.add("active");
+            chatbotToggle.style.display = "none";
+        });
+
+        // Close Chatbot
+        chatbotClose.addEventListener("click", () => {
+            chatbot.classList.remove("active");
+            chatbotToggle.style.display = "block";
+        });
+
+        // Add Message
+        function addMessage(message, sender) {
+
+            const messageDiv = document.createElement("div");
+
+            messageDiv.className =
+                sender === "bot" ? "bot-message" : "user-message";
+
+            messageDiv.textContent = message;
+
+            messages.appendChild(messageDiv);
+
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Send Message
+        function sendMessage(message) {
+
+            if (!message.trim()) return;
+
+            addMessage(message, "user");
+
+            userInput.value = "";
+
+            setTimeout(() => {
+
+                const response = getBotResponse(message);
+
+                if (response === "WHATSAPP") {
+
+                    const botDiv = document.createElement("div");
+
+                    botDiv.className = "bot-message";
+
+                    botDiv.textContent =
+                        "Please contact Krishna Sales & Service on WhatsApp.";
+
+                    const link = document.createElement("a");
+
+                    link.href = "https://wa.me/919825317045";
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.textContent = " Chat on WhatsApp";
+
+                    botDiv.appendChild(document.createElement("br"));
+                    botDiv.appendChild(link);
+
+                    messages.appendChild(botDiv);
+
+                    messages.scrollTop = messages.scrollHeight;
+
+                } else {
+
+                    addMessage(response, "bot");
+
+                }
+
+            }, 500);
+        }
+
+        // Bot Responses
+        function getBotResponse(message) {
+
+            const msg = message.toLowerCase().trim();
+
+            if (
+                msg.includes("hello") ||
+                msg.includes("hi") ||
+                msg.includes("hey") ||
+                msg.includes("નમસ્તે")
+            ) {
+                return "Hello! Welcome to Krishna Sales & Service. How can I help you?";
+            }
+
+            if (
+                msg.includes("ro") ||
+                msg.includes("water purifier") ||
+                msg.includes("water filter")
+            ) {
+                return "We provide RO Water Purifiers, Water Filters, RO Installation, Repair and Maintenance services. Please contact us for product details.";
+            }
+
+            if (
+                msg.includes("gas") ||
+                msg.includes("geyser") ||
+                msg.includes("water heater")
+            ) {
+                return "We provide Gas Geysers in different capacities like 6L, 8L, 10L and 16L. Installation and repair services are also available.";
+            }
+
+            if (
+                msg.includes("gharghanti") ||
+                msg.includes("atta chakki") ||
+                msg.includes("flour mill")
+            ) {
+                return "We provide Jagruti Gharghanti products, including Aura, Aura Plus, Kerona and Kerona Plus models. Contact us for details.";
+            }
+
+            if (
+                msg.includes("service") ||
+                msg.includes("repair") ||
+                msg.includes("maintenance") ||
+                msg.includes("installation")
+            ) {
+                return "We provide RO Water Purifier, Gas Geyser and Gharghanti installation, repair and maintenance services in Surat.";
+            }
+
+            if (
+                msg.includes("contact") ||
+                msg.includes("phone") ||
+                msg.includes("number") ||
+                msg.includes("whatsapp")
+            ) {
+                return "Contact Number: +91 9825317045";
+            }
+
+            if (
+                msg.includes("address") ||
+                msg.includes("location") ||
+                msg.includes("surat")
+            ) {
+                return "Krishna Sales & Service, Varniraj Apartment, Near Happy BGL, L.H. Road, Varachha, Surat, Gujarat.";
+            }
+
+            if (
+                msg.includes("price") ||
+                msg.includes("cost") ||
+                msg.includes("rate")
+            ) {
+                return "Product prices depend on the model and requirements. Please contact us on WhatsApp for the latest price.";
+            }
+
+            if (
+                msg.includes("thank") ||
+                msg.includes("thanks")
+            ) {
+                return "You're welcome! 😊 Thank you for choosing Krishna Sales & Service.";
+            }
+
+            if (
+                msg.includes("bye")
+            ) {
+                return "Thank you for visiting Krishna Sales & Service. Have a nice day! 😊";
+            }
+
+            return "Thank you for contacting Krishna Sales & Service! For more information, please contact our team on WhatsApp.";
+        }
+
+        // Send Button
+        sendBtn.addEventListener("click", () => {
+            sendMessage(userInput.value);
+        });
+
+        // Enter Key
+        userInput.addEventListener("keypress", (e) => {
+
+            if (e.key === "Enter") {
+                sendMessage(userInput.value);
+            }
+
+        });
+
     </script>
 
 </body>
