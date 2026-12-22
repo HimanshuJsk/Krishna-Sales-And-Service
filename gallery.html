@@ -64,7 +64,7 @@
             text-align: center;
         }
 
-        .image-container {
+        /* .image-container {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 25px;
@@ -90,9 +90,80 @@
 
         .image-container .image:hover img {
             transform: scale(1.1);
+        } */
+
+        .image-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
         }
 
-        .popup-image {
+        /* Updated Image Card with Border and Radius */
+        .image-card {
+            background: #fff;
+            border: 3px solid #004a99; /* Border set */
+            border-radius: 12px;       /* Border Radius set */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;          /* Corners rounded rakhva mate */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-container .image {
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .3s ease;
+        }
+
+        .image-container .image:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Style for image title text */
+        .image-title {
+            padding: 10px;
+            text-align: center;
+            color: #004a99;
+            background-color: #fff;
+            border-top: 1px solid #f0f0f0;
+            font-size: 18px;
+        }
+
+        /* Contact Us Button Style Inside Image Card */
+        .product-btn-container {
+            padding: 0 10px 12px 10px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .product-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 6px 12px;
+            background-color: #004a99;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .product-btn:hover {
+            background-color: #002f66;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* .popup-image {
             position: fixed;
             top: 0;
             left: 0;
@@ -121,6 +192,105 @@
             border-radius: 5px;
             max-width: 80%;
             max-height: 80%;
+        } */
+
+        /* Dialog Box Style */
+        .popup-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.8);
+            height: 100%;
+            width: 100%;
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dialog-box {
+            background: #fff;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .dialog-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: #333;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 10;
+        }
+
+        .dialog-close:hover {
+            color: #004a99;
+        }
+
+        .dialog-img-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #f0f0f0;
+            position: relative;
+            cursor: zoom-in;
+        }
+
+        .dialog-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+        }
+
+        .dialog-img-container img.zoomed {
+            transform: scale(2.2); /* Zoom level */
+            cursor: zoom-out;
+        }
+
+        .dialog-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #004a99;
+            margin-bottom: 15px;
+        }
+
+        .dialog-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 10px;
+            background-color: #004a99;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .dialog-btn:hover {
+            background-color: #002f66;
+            color: #fff;
+            text-decoration: none;
         }
 
         /* Back to Top Button */
@@ -209,32 +379,211 @@
     <div class="container">
         <h1>Product Gallery</h1>
 
+        <!-- <div class="image-container">
+            <div class="image"><img src="Fully Open Water Purifier - Krishna Sales And Service.jpg"
+                    alt="Fully Open Water Purifier - Krishna Sales And Service"></div>
+            <div class="image"><img src="Neptune Water Purifier - Krishna Sales And Service.jpg"
+                    alt="Neptune Water Purifier - Krishna Sales And Service"></div>
+            <div class="image"><img src="Aqua Jade Water Purifier - Krishna Sales And Service.jpg"
+                    alt="Aqua Jade Water Purifier - Krishna Sales And Service"></div>
+            <div class="image"><img src="AquaMars Water Purifier - Krishna Sales And Service.jpg"
+                    alt="AquaMars Water Purifier - Krishna Sales And Service"></div>
+
+            <div class="image"><img src="Aqua2090 Water Purifier - Krishna Sales And Service.jpg"
+                    alt="Aqua2090 Water Purifier - Krishna Sales And Service"></div>
+            <div class="image"><img src="Lxone Water Purifier - Krishna Sales And Service.jpg"
+                    alt="LXONE Water Purifier - Krishna Sales And Service"></div>
+            <div class="image"><img src="Lexzon Water Purifier - Krishna Sales And Service.jpg"
+                    alt="LEXZON Water Purifier - Krishna Sales And Service"></div>
+            <div class="image"><img src="Purosis Water Purifier - Krishna Sales And Service.jpg"
+                    alt="Purosis Water Purifier - Krishna Sales And Service"></div>
+
+            <div class="image"><img src="Gas Gehser - 6 Liter - Krishna Sales And Service.jpg"
+                    alt="Gas Gehser 6Liter - Krishna Sales And Service"></div>
+            <div class="image"><img src="Gas Gehser - 8 Liter - Krishna Sales And Service.jpg"
+                    alt="Gas Gehser 8Liter - Krishna Sales And Service"></div>
+            <div class="image"><img src="Gas Gehser - 10 Liter - Krishna Sales And Service.jpg"
+                    alt="Gas Gehser 10Liter - Krishna Sales And Service"></div>
+            <div class="image"><img src="Gas Gehser - 16 Liter - Krishna Sales And Service.jpg"
+                    alt="Gas Gehser 16Liter - Krishna Sales And Service"></div>
+
+            <div class="image"><img src="Aura - Krishna Sales And Service.jpg"
+                    alt="Jagruti Aura Gharghanti - Krishna Sales And Service"></div>
+            <div class="image"><img src="Aura Plus - Krishna Sales And Service.jpg"
+                    alt="Jagruti Aura Plus Gharghanti - Krishna Sales And Service"></div>
+            <div class="image"><img src="Kerona - Krishna Sales And Service.jpg"
+                    alt="Jagruti Kerona Gharghanti - Krishna Sales And Service"></div>
+            <div class="image"><img src="Kerona Plus - Krishna Sales And Service.jpg"
+                    alt="Jagruti Kerona Plus Gharghanti - Krishna Sales And Service"></div>
+        </div> -->
+        
         <div class="image-container">
-            <div class="image"><img src="Fully Open Water Purifier - Krishna Sales And Service.jpg" alt="Fully Open Water Purifier - Krishna Sales And Service"></div>
-            <div class="image"><img src="Neptune Water Purifier - Krishna Sales And Service.jpg" alt="Neptune Water Purifier - Krishna Sales And Service"></div>
-            <div class="image"><img src="Aqua Jade Water Purifier - Krishna Sales And Service.jpg" alt="Aqua Jade Water Purifier - Krishna Sales And Service"></div>
-            <div class="image"><img src="AquaMars Water Purifier - Krishna Sales And Service.jpg" alt="AquaMars Water Purifier - Krishna Sales And Service"></div>
+            <!-- 1 -->
+            <div class="image-card">
+                <div class="image"><img src="Fully Open Water Purifier - Krishna Sales And Service.jpg" alt="Fully Open Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Fully Open Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="image-card">
+                <div class="image"><img src="Neptune Water Purifier - Krishna Sales And Service.jpg" alt="Neptune Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Neptune Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="image-card">
+                <div class="image"><img src="Aqua Jade Water Purifier - Krishna Sales And Service.jpg" alt="Aqua Jade Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Aqua Jade Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="image-card">
+                <div class="image"><img src="AquaMars Water Purifier - Krishna Sales And Service.jpg" alt="AquaMars Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Aqua Mars Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
 
-            <div class="image"><img src="Aqua2090 Water Purifier - Krishna Sales And Service.jpg" alt="Aqua2090 Water Purifier - Krishna Sales And Service"></div>
-            <div class="image"><img src="Lxone Water Purifier - Krishna Sales And Service.jpg" alt="LXONE Water Purifier - Krishna Sales And Service"></div>
-            <div class="image"><img src="Lexzon Water Purifier - Krishna Sales And Service.jpg" alt="LEXZON Water Purifier - Krishna Sales And Service"></div>
-            <div class="image"><img src="Purosis Water Purifier - Krishna Sales And Service.jpg" alt="Purosis Water Purifier - Krishna Sales And Service"></div>
+            <!-- 5 -->
+            <div class="image-card">
+                <div class="image"><img src="Aqua2090 Water Purifier - Krishna Sales And Service.jpg" alt="Aqua2090 Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Aqua 2090 Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="image-card">
+                <div class="image"><img src="Lxone Water Purifier - Krishna Sales And Service.jpg" alt="LXONE Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">LXONE Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="image-card">
+                <div class="image"><img src="Lexzon Water Purifier - Krishna Sales And Service.jpg" alt="LEXZON Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">LEXZON Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="image-card">
+                <div class="image"><img src="Purosis Water Purifier - Krishna Sales And Service.jpg" alt="Purosis Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Purosis Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
 
-            <div class="image"><img src="Gas Gehser - 6 Liter - Krishna Sales And Service.jpg" alt="Gas Gehser 6Liter - Krishna Sales And Service"></div>
-            <div class="image"><img src="Gas Gehser - 8 Liter - Krishna Sales And Service.jpg" alt="Gas Gehser 8Liter - Krishna Sales And Service"></div>
-            <div class="image"><img src="Gas Gehser - 10 Liter - Krishna Sales And Service.jpg" alt="Gas Gehser 10Liter - Krishna Sales And Service"></div>
-            <div class="image"><img src="Gas Gehser - 16 Liter - Krishna Sales And Service.jpg" alt="Gas Gehser 16Liter - Krishna Sales And Service"></div>
+            <div class="image-card">
+                <div class="image"><img src="Aqua Era Water Purifier - Silk Beige - Krishna Sales And Service.jpeg" alt="Aqua Era - Silk Beige Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Aqua Era - Silk Beige Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
 
-            <div class="image"><img src="Aura - Krishna Sales And Service.jpg" alt="Jagruti Aura Gharghanti - Krishna Sales And Service"></div>
-            <div class="image"><img src="Aura Plus - Krishna Sales And Service.jpg" alt="Jagruti Aura Plus Gharghanti - Krishna Sales And Service"></div>
-            <div class="image"><img src="Kerona - Krishna Sales And Service.jpg" alt="Jagruti Kerona Gharghanti - Krishna Sales And Service"></div>
-            <div class="image"><img src="Kerona Plus - Krishna Sales And Service.jpg" alt="Jagruti Kerona Plus Gharghanti - Krishna Sales And Service"></div>
+            <div class="image-card">
+                <div class="image"><img src="Aqua Era Water Purifier - Urban Grey - Krishna Sales And Service.jpeg" alt="Aqua Era - Urban Grey Water Purifier"></div>
+                <div class="image-title"><p class="producttitle">Aqua Era - Urban Grey Water Purifier</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            
+            <!-- 9 -->
+            <div class="image-card">
+                <div class="image"><img src="Gas Gehser - 6 Liter - Krishna Sales And Service.jpg" alt="Gas Geyser 6 Liter"></div>
+                <div class="image-title"><p class="producttitle">Gas Geyser - 6 Liter</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 10 -->
+            <div class="image-card">
+                <div class="image"><img src="Gas Gehser - 8 Liter - Krishna Sales And Service.jpg" alt="Gas Geyser 8 Liter"></div>
+                <div class="image-title"><p class="producttitle">Gas Geyser - 8 Liter</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 11 -->
+            <div class="image-card">
+                <div class="image"><img src="Gas Gehser - 10 Liter - Krishna Sales And Service.jpg" alt="Gas Geyser 10 Liter"></div>
+                <div class="image-title"><p class="producttitle">Gas Geyser - 10 Liter</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 12 -->
+            <div class="image-card">
+                <div class="image"><img src="Gas Gehser - 16 Liter - Krishna Sales And Service.jpg" alt="Gas Geyser 16 Liter"></div>
+                <div class="image-title"><p class="producttitle">Gas Geyser - 16 Liter</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="image-card">
+                <div class="image"><img src="Aura - Krishna Sales And Service.jpg" alt="Jagruti Aura Gharghanti"></div>
+                <div class="image-title"><p class="producttitle">Jagruti Aura Gharghanti</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 14 -->
+            <div class="image-card">
+                <div class="image"><img src="Aura Plus - Krishna Sales And Service.jpg" alt="Jagruti Aura Plus Gharghanti"></div>
+                <div class="image-title"><p class="producttitle">Jagruti Aura Plus Gharghanti</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 15 -->
+            <div class="image-card">
+                <div class="image"><img src="Kerona - Krishna Sales And Service.jpg" alt="Jagruti Kerona Gharghanti"></div>
+                <div class="image-title"><p class="producttitle">Jagruti Kerona Gharghanti</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
+            <!-- 16 -->
+            <div class="image-card">
+                <div class="image"><img src="Kerona Plus - Krishna Sales And Service.jpg" alt="Jagruti Kerona Plus Gharghanti"></div>
+                <div class="image-title"><p class="producttitle">Jagruti Kerona Plus Gharghanti</p></div>
+                <div class="product-btn-container">
+                    <a href="contact.html" class="product-btn">Contact Us</a>
+                </div>
+            </div>
         </div>
 
-        <div class="popup-image">
+        <!-- <div class="popup-image">
             <span>&times;</span>
             <img src="">
+        </div> -->
+
+        <!-- Dialog Modal Structure -->
+        <div class="popup-image">
+            <div class="dialog-box">
+                <button class="dialog-close">&times;</button>
+                <div class="dialog-img-container">
+                    <img src="" alt="Product Image">
+                </div>
+                <div class="dialog-title">Product Name</div>
+                <a href="contact.html" class="dialog-btn">Contact Us</a>
+            </div>
         </div>
+        
     </div>
 
     <!-- Back to Top Button -->
@@ -244,8 +593,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 <a href="https://himanshudev.infy.uk/" style="color:black;text-decoration:none;">Himanshu
-                Parmar</a></p>
+        <p>&copy; 2026 <a href="https://himanshudev.infy.uk/" style="color:black;text-decoration:none;">Himanshu Parmar</a></p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -255,15 +603,59 @@
             document.getElementById("preloader").style.display = "none";
         });
 
-        document.querySelectorAll('.image-container img').forEach(image => {
-            image.onclick = () => {
-                document.querySelector('.popup-image').style.display = 'block';
-                document.querySelector('.popup-image img').src = image.src;
+        const dialogImg = document.querySelector('.dialog-box img');
+        const imgContainer = document.querySelector('.dialog-img-container');
+
+        // Tap/Click par Jya click karyu tya focus kari ne Zoom In / Out karva mate
+        imgContainer.onclick = function (e) {
+            if (!dialogImg.classList.contains('zoomed')) {
+                // Zoom In
+                const rect = imgContainer.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+                dialogImg.style.transformOrigin = `${x}% ${y}%`;
+                dialogImg.classList.add('zoomed');
+            } else {
+                // Zoom Out
+                dialogImg.classList.remove('zoomed');
+                dialogImg.style.transformOrigin = 'center center';
             }
+        };
+
+        // Open Dialog on Image or Title Click
+        document.querySelectorAll('.image-card').forEach(card => {
+            const titleElem = card.querySelector('.producttitle');
+            if (!titleElem) return; // Skip hidden placeholder cards
+
+            const img = card.querySelector('img');
+            const titleText = titleElem.innerText;
+
+            const openDialog = () => {
+                document.querySelector('.popup-image').style.display = 'flex';
+                dialogImg.src = img.src;
+                dialogImg.classList.remove('zoomed');
+                dialogImg.style.transformOrigin = 'center center';
+                document.querySelector('.dialog-title').innerText = titleText;
+            };
+
+            if (img) img.onclick = openDialog;
+            const titleContainer = card.querySelector('.image-title');
+            if (titleContainer) titleContainer.onclick = openDialog;
         });
 
-        document.querySelector('.popup-image span').onclick = () => {
+        // Close Dialog on 'X' button click
+        document.querySelector('.dialog-close').onclick = () => {
+            dialogImg.classList.remove('zoomed');
             document.querySelector('.popup-image').style.display = 'none';
+        };
+
+        // Close Dialog when clicking outside the box
+        document.querySelector('.popup-image').onclick = (e) => {
+            if (e.target.classList.contains('popup-image')) {
+                dialogImg.classList.remove('zoomed');
+                document.querySelector('.popup-image').style.display = 'none';
+            }
         };
 
         // Back to Top Button
@@ -284,7 +676,7 @@
             });
         });
     </script>
-
+    
 </body>
 
 </html>
